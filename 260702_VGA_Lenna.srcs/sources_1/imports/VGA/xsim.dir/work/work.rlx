@@ -1,0 +1,8 @@
+0.7
+2020.2
+Nov 18 2020
+09:47:47
+c:/Ondevice_dongwoo/260702_VGA_Lenna/260702_VGA_Lenna.srcs/sources_1/imports/VGA/ColorBar.sv,1782983529,systemVerilog,,,,ColorBar,,,,,,,,
+c:/Ondevice_dongwoo/260702_VGA_Lenna/260702_VGA_Lenna.srcs/sources_1/imports/VGA/VGA_Decoder.sv,1782950178,systemVerilog,,,,VGA_Decoder;pclk_gen;pixel_counter;vga_decoder,,,,,,,,
+c:/Ondevice_dongwoo/260702_VGA_Lenna/260702_VGA_Lenna.srcs/sources_1/imports/VGA/VGA_RGB_SW.sv,1782962980,systemVerilog,,,,VGA_RGB_SW,,,,,,,,
+c:/Ondevice_dongwoo/260702_VGA_Lenna/260702_VGA_Lenna.srcs/sources_1/imports/VGA/top_VGA.sv,1782987020,systemVerilog,,,,mux_4x1;top_VGA,,,,,,,,
