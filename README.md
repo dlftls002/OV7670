@@ -30,35 +30,7 @@
 
 ## 🏗️ 시스템 아키텍처 (System Architecture)
 
-```mermaid
-graph TD
-    CLK[100MHz System Clock] --> U_VGA_Dec[VGA_Decoder]
-    RST[Reset Button] --> U_VGA_Dec
-    
-    subgraph VGA_Decoder Block
-        U_PCLK[pclk_gen<br/>100MHz -> 25MHz]
-        U_CNT[pixel_counter<br/>H: 0~799, V: 0~524]
-        U_DEC[vga_decoder<br/>H_Sync, V_Sync, DE, X/Y Pixel]
-    end
-
-    U_VGA_Dec -->|x_pixel, y_pixel, de| U_ColorBar[ColorBar Generator]
-    U_VGA_Dec -->|x_pixel, y_pixel, de| U_Reader[ImgROM_Reader]
-    
-    SW_RGB[sw_red/green/blue] --> U_SW_RGB[VGA_RGB_SW]
-    
-    U_Reader -->|addr| U_ROM[ImgROM<br/>320x240 .mem]
-    U_ROM -->|imgPxlData| U_Reader
-    
-    U_SW_RGB -->|w_sw_color| MUX[mux_4x1 Mode Selector]
-    U_ColorBar -->|w_color_bar| MUX
-    U_Reader -->|w_rom| MUX
-    
-    SW_MODE[sw_mode[1:0]] -->|Select Mode| MUX
-    SW_MODE -->|Upscale Bit Shift| U_Reader
-    
-    MUX -->|port_red/green/blue| VGA_OUT[VGA Port<br/>Red/Green/Blue 4-bit]
-    U_VGA_Dec -->|h_sync, v_sync| VGA_OUT
-```
+<img width="741" height="502" alt="OV7670_rena" src="https://github.com/user-attachments/assets/41873506-3707-41be-a118-da887bb5e99e" />
 
 ---
 
@@ -108,29 +80,6 @@ assign f_y_pixel = (sw_mode == 2'b11) ? y_pixel[9:1] : y_pixel;
 
 ---
 
-## 🔌 Hardware Pin Assignment (Basys-3 XDC)
+## 📹 구현 영상 (Video)
 
-| Signal Name | FPGA Pin | Direct Description |
-| :--- | :--- | :--- |
-| `clk` | **W5** | 100 MHz System Clock |
-| `rst` | **U18** | Center Push Button (Reset) |
-| `h_sync` | **P19** | VGA Horizontal Sync Output |
-| `v_sync` | **R19** | VGA Vertical Sync Output |
-| `port_red[3:0]` | **G19, H19, J19, N19** | VGA Red Color Output (4-bit) |
-| `port_green[3:0]` | **J17, H17, G17, D17** | VGA Green Color Output (4-bit) |
-| `port_blue[3:0]` | **N18, L18, K18, J18** | VGA Blue Color Output (4-bit) |
-| `sw_mode[1:0]` | **T1, R2** | SW14, SW15 Mode Selection |
-
----
-
-## 🚀 시작하기 (Getting Started)
-
-1. **Xilinx Vivado 프로젝트 생성**
-   - Target Device: `xc7a35tcpg236-1` (Basys-3 Board)
-2. **소스 파일 추가**
-   - `sources_1/imports/VGA/` 및 `sources_1/new/` 내의 SystemVerilog (`.sv`) 파일들 추가
-   - `sources_1/new/` 디렉터리의 `.mem` 이미지 데이터 파일 추가
-3. **제약 파일(XDC) 추가**
-   - `constrs_1/imports/Ondevice_dongwoo/Basys-3-Master.xdc` 설정
-4. **Synthesis -> Implementation -> Generate Bitstream**
-5. **Hardware Manager**를 열고 Basys-3 보드에 비트스트림(`.bit`) 다운로드 후 동작 확인
+https://github.com/user-attachments/assets/a7fde769-8093-4303-9f60-302d501fe8f0
